@@ -143,6 +143,10 @@ public class UCListener {
      */
     @Listener(order = Order.POST)
     public void onCommand(ExecuteCommandEvent.Pre e) {
+        // Function files are parsed while datapacks load, before the server exists.
+        if (!Sponge.isServerAvailable()) {
+            return;
+        }
         Object root = e.commandCause().root();
         String cmd = e.command();
 
